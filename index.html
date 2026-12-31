@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keebface: a face for your split keyboard's displays</title>
+<meta name="description" content="Keebface Studio is a free, open-source browser tool to design what the small displays on a split keyboard show: status widgets, an animation or a 1-bit image per half. For ZMK firmware. Early beta.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://keebface.com/">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keebface">
+<meta property="og:title" content="Keebface: like a watch face, but for your split keyboard">
+<meta property="og:description" content="Design what the small displays on your split keyboard show. Free, open source, runs in the browser. For ZMK firmware. Early beta.">
+<meta property="og:url" content="https://keebface.com/">
+<meta property="og:image" content="https://keebface.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Keebface logo, two keyboard halves with their displays, next to two small keyboard displays that together show one framed picture, with status widgets around it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+
+<!-- LOGO: the shapes of the mark and the wordmark, defined once and used in the header and the
+     footer. They are copies of brand/mark-primary.svg and brand/wordmark.svg (see brand/README.md). The hero has its own copy of the mark, because its halves move. -->
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false"><defs>
+  <g id="half"><path fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M0 10Q0 0 10 0L90 0Q100 0 100 10L100 64Q100 74 90.06 72.94L62.91 70.05Q53 69 50 59.5L50 59.5Q47 50 37.04 50L10 50Q0 50 0 40Z"/><path fill="currentColor" d="M74 15Q74 12 77 12L85 12Q88 12 88 15L88 41Q88 44 85 44L77 44Q74 44 74 41Z"/></g>
+  <g id="mark"><use href="#half" transform="translate(9.32 14.6) rotate(8 50 37)"/><use href="#half" transform="translate(247.97 0) scale(-1 1) translate(9.32 14.6) rotate(8 50 37)"/></g>
+  <g id="wordmark" fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0H30V75.78L60.79 45H103.21L62.84 85.38L101.94 145H66.06L41.17 107.05L30 118.22V145H0Z"/><path transform="translate(110 0)" d="M99 107V85.05A50 50 0 1 0 89.4 125.78L66 107ZM34 83A20 20 0 0 1 66 83ZM34 107A20 20 0 0 0 66 107Z"/><path transform="translate(224 0)" d="M99 107V85.05A50 50 0 1 0 89.4 125.78L66 107ZM34 83A20 20 0 0 1 66 83ZM34 107A20 20 0 0 0 66 107Z"/><path transform="translate(338 0)" d="M0 0H30V49.17A50 50 0 1 1 30 140.83V145H0ZM30 95a20 20 0 1 0 40 0a20 20 0 1 0 -40 0z"/><path transform="translate(452 0)" d="M58 0H49A37 37 0 0 0 12 37V45H0V69H12V145H42V69H56V45H42V37A7 7 0 0 1 49 30H58Z"/><path transform="translate(516 0)" d="M100 45H70V49.17A50 50 0 1 0 70 140.83V145H100ZM30 95a20 20 0 1 0 40 0a20 20 0 1 0 -40 0z"/><path transform="translate(630 0)" d="M85.97 60.27A50 50 0 1 0 85.97 129.73L64.39 108.89A20 20 0 1 1 64.39 81.11Z"/><path transform="translate(734 0)" d="M99 107V85.05A50 50 0 1 0 89.4 125.78L66 107ZM34 83A20 20 0 0 1 66 83ZM34 107A20 20 0 0 0 66 107Z"/></g>
+</defs></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Keebface home"><svg class="lockup" viewBox="0 0 622.87 103.2" aria-hidden="true"><use href="#mark"/><use href="#wordmark" transform="translate(278.93 12.38) scale(.41)"/></svg></a>
+    <nav aria-label="Sections">
+      <a href="#what">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#hardware">Hardware</a>
+      <a href="https://github.com/delneet/zmk-peripheral-animations">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="pitch">
+      <p class="tag"><span class="pill">Early beta</span> Free and open source</p>
+      <!-- MOOD: the hero mark. The tilt of the halves is the mood; style.css eases it between
+           neutral (8 degrees inward), curious and relaxed. Still at 8 degrees for reduced motion. -->
+      <svg class="mood" viewBox="0 0 247.97 106" aria-hidden="true">
+        <g transform="translate(9.32 16)"><g class="half left" transform="rotate(8 50 37)"><path fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M0 10Q0 0 10 0L90 0Q100 0 100 10L100 64Q100 74 90.06 72.94L62.91 70.05Q53 69 50 59.5L50 59.5Q47 50 37.04 50L10 50Q0 50 0 40Z"/><path fill="currentColor" d="M74 15Q74 12 77 12L85 12Q88 12 88 15L88 41Q88 44 85 44L77 44Q74 44 74 41Z"/></g></g>
+        <g transform="translate(247.97 0) scale(-1 1) translate(9.32 16)"><g class="half right" transform="rotate(8 50 37)"><path fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M0 10Q0 0 10 0L90 0Q100 0 100 10L100 64Q100 74 90.06 72.94L62.91 70.05Q53 69 50 59.5L50 59.5Q47 50 37.04 50L10 50Q0 50 0 40Z"/><path fill="currentColor" d="M74 15Q74 12 77 12L85 12Q88 12 88 15L88 41Q88 44 85 44L77 44Q74 44 74 41Z"/></g></g>
+      </svg>
+      <h1><svg class="wordmark" viewBox="0 0 834 145" role="img" aria-label="Keebface"><use href="#wordmark"/></svg></h1>
+      <p class="idea">Like a watch face, but for your split keyboard.</p>
+      <p class="lede">Keebface Studio is a browser tool to design what the small display on each half of your keyboard shows. Place status widgets, add an animation or a picture, and export firmware settings for ZMK.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://studio.keebface.com/">Open Keebface Studio</a>
+        <a class="btn" href="https://github.com/delneet/zmk-peripheral-animations">View source on GitHub</a>
+      </div>
+      <p class="small">No account. No install. Runs in your browser.</p>
+    </div>
+
+    <!-- HERO ARTWORK: the two displays show one picture ("keeb" + "face" in one frame) that is only
+         complete with the halves side by side. It is generated: edit heroArt() in _build/build.mjs
+         and run the script, or paste new <path> elements between the px:left and px:right markers.
+         demo.js alternates this still with the animated starter design. -->
+    <div class="demo">
+      <div class="pair">
+        <figure class="half">
+          <div class="bezel"><div class="screen" data-screen="0">
+            <svg class="px" viewBox="0 0 68 160" role="img" aria-label="Left display: Bluetooth and battery at the top, the left half of a framed picture with the letters keeb, then a typing speed graph, the typing speed, the layer number and the modifiers."><!--px:left--><path d="M9 2h1v1h-1zM9 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM33 5h14v1h-14zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM33 6h1v1h-1zM46 6h1v1h-1zM8 7h3v1h-3zM14 7h3v1h-3zM33 7h1v1h-1zM35 7h8v1h-8zM46 7h3v1h-3zM56 7h3v1h-3zM60 7h3v1h-3zM9 8h1v1h-1zM14 8h3v1h-3zM33 8h1v1h-1zM35 8h8v1h-8zM46 8h3v1h-3zM56 8h1v1h-1zM58 8h1v1h-1zM60 8h1v1h-1zM8 9h3v1h-3zM14 9h3v1h-3zM33 9h1v1h-1zM35 9h8v1h-8zM46 9h3v1h-3zM56 9h3v1h-3zM60 9h3v1h-3zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM33 10h1v1h-1zM35 10h8v1h-8zM46 10h3v1h-3zM56 10h1v1h-1zM58 10h1v1h-1zM60 10h1v1h-1zM62 10h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM33 11h1v1h-1zM46 11h1v1h-1zM56 11h3v1h-3zM60 11h3v1h-3zM9 12h1v1h-1zM11 12h1v1h-1zM33 12h14v1h-14zM9 13h2v1h-2zM9 14h1v1h-1zM4 44h64v1h-64zM4 45h64v1h-64zM2 46h2v1h-2zM2 47h2v1h-2zM2 48h2v1h-2zM2 49h2v1h-2zM2 50h2v1h-2zM2 51h2v1h-2zM2 52h2v1h-2zM2 53h2v1h-2zM2 54h2v1h-2zM2 55h2v1h-2zM2 56h2v1h-2zM2 57h2v1h-2zM2 58h2v1h-2zM2 59h2v1h-2zM2 60h2v1h-2zM2 61h2v1h-2zM2 62h2v1h-2zM2 63h2v1h-2zM8 63h3v1h-3zM53 63h3v1h-3zM2 64h2v1h-2zM8 64h3v1h-3zM53 64h3v1h-3zM2 65h2v1h-2zM8 65h3v1h-3zM53 65h3v1h-3zM2 66h2v1h-2zM8 66h3v1h-3zM53 66h3v1h-3zM2 67h2v1h-2zM8 67h3v1h-3zM53 67h3v1h-3zM2 68h2v1h-2zM8 68h3v1h-3zM53 68h3v1h-3zM2 69h2v1h-2zM8 69h3v1h-3zM17 69h3v1h-3zM26 69h6v1h-6zM41 69h6v1h-6zM53 69h9v1h-9zM2 70h2v1h-2zM8 70h3v1h-3zM17 70h3v1h-3zM26 70h6v1h-6zM41 70h6v1h-6zM53 70h9v1h-9zM2 71h2v1h-2zM8 71h3v1h-3zM17 71h3v1h-3zM26 71h6v1h-6zM41 71h6v1h-6zM53 71h9v1h-9zM2 72h2v1h-2zM8 72h3v1h-3zM14 72h3v1h-3zM23 72h3v1h-3zM32 72h3v1h-3zM38 72h3v1h-3zM47 72h3v1h-3zM53 72h3v1h-3zM62 72h3v1h-3zM2 73h2v1h-2zM8 73h3v1h-3zM14 73h3v1h-3zM23 73h3v1h-3zM32 73h3v1h-3zM38 73h3v1h-3zM47 73h3v1h-3zM53 73h3v1h-3zM62 73h3v1h-3zM2 74h2v1h-2zM8 74h3v1h-3zM14 74h3v1h-3zM23 74h3v1h-3zM32 74h3v1h-3zM38 74h3v1h-3zM47 74h3v1h-3zM53 74h3v1h-3zM62 74h3v1h-3zM2 75h2v1h-2zM8 75h6v1h-6zM23 75h12v1h-12zM38 75h12v1h-12zM53 75h3v1h-3zM62 75h3v1h-3zM2 76h2v1h-2zM8 76h6v1h-6zM23 76h12v1h-12zM38 76h12v1h-12zM53 76h3v1h-3zM62 76h3v1h-3zM2 77h2v1h-2zM8 77h6v1h-6zM23 77h12v1h-12zM38 77h12v1h-12zM53 77h3v1h-3zM62 77h3v1h-3zM2 78h2v1h-2zM8 78h3v1h-3zM14 78h3v1h-3zM23 78h3v1h-3zM38 78h3v1h-3zM53 78h3v1h-3zM62 78h3v1h-3zM2 79h2v1h-2zM8 79h3v1h-3zM14 79h3v1h-3zM23 79h3v1h-3zM38 79h3v1h-3zM53 79h3v1h-3zM62 79h3v1h-3zM2 80h2v1h-2zM8 80h3v1h-3zM14 80h3v1h-3zM23 80h3v1h-3zM38 80h3v1h-3zM53 80h3v1h-3zM62 80h3v1h-3zM2 81h2v1h-2zM8 81h3v1h-3zM17 81h3v1h-3zM26 81h9v1h-9zM41 81h9v1h-9zM53 81h9v1h-9zM2 82h2v1h-2zM8 82h3v1h-3zM17 82h3v1h-3zM26 82h9v1h-9zM41 82h9v1h-9zM53 82h9v1h-9zM2 83h2v1h-2zM8 83h3v1h-3zM17 83h3v1h-3zM26 83h9v1h-9zM41 83h9v1h-9zM53 83h9v1h-9zM2 84h2v1h-2zM2 85h2v1h-2zM2 86h2v1h-2zM2 87h2v1h-2zM2 88h2v1h-2zM2 89h2v1h-2zM2 90h2v1h-2zM2 91h2v1h-2zM2 92h2v1h-2zM2 93h2v1h-2zM2 94h2v1h-2zM2 95h2v1h-2zM2 96h2v1h-2zM2 97h2v1h-2zM2 98h2v1h-2zM2 99h2v1h-2zM2 100h2v1h-2zM2 101h2v1h-2zM4 102h64v1h-64zM4 103h64v1h-64zM43 121h6v1h-6zM50 121h6v1h-6zM43 122h6v1h-6zM50 122h6v1h-6zM43 123h2v1h-2zM50 123h2v1h-2zM54 123h2v1h-2zM43 124h2v1h-2zM50 124h2v1h-2zM54 124h2v1h-2zM43 125h6v1h-6zM50 125h2v1h-2zM54 125h2v1h-2zM43 126h6v1h-6zM50 126h2v1h-2zM54 126h2v1h-2zM57 126h1v1h-1zM59 126h1v1h-1zM61 126h3v1h-3zM65 126h1v1h-1zM67 126h1v1h-1zM18 127h1v1h-1zM43 127h2v1h-2zM47 127h2v1h-2zM50 127h2v1h-2zM54 127h2v1h-2zM57 127h1v1h-1zM59 127h1v1h-1zM61 127h1v1h-1zM63 127h1v1h-1zM65 127h3v1h-3zM4 128h1v1h-1zM18 128h1v1h-1zM20 128h1v1h-1zM43 128h2v1h-2zM47 128h2v1h-2zM50 128h2v1h-2zM54 128h2v1h-2zM57 128h1v1h-1zM59 128h1v1h-1zM61 128h3v1h-3zM65 128h3v1h-3zM4 129h1v1h-1zM18 129h1v1h-1zM20 129h1v1h-1zM24 129h1v1h-1zM26 129h1v1h-1zM43 129h6v1h-6zM50 129h6v1h-6zM57 129h3v1h-3zM61 129h1v1h-1zM65 129h1v1h-1zM67 129h1v1h-1zM4 130h1v1h-1zM16 130h1v1h-1zM18 130h1v1h-1zM20 130h1v1h-1zM22 130h1v1h-1zM24 130h1v1h-1zM26 130h1v1h-1zM34 130h1v1h-1zM43 130h6v1h-6zM50 130h6v1h-6zM57 130h1v1h-1zM59 130h1v1h-1zM61 130h1v1h-1zM65 130h1v1h-1zM67 130h1v1h-1zM4 131h1v1h-1zM10 131h1v1h-1zM12 131h1v1h-1zM16 131h1v1h-1zM18 131h1v1h-1zM20 131h1v1h-1zM22 131h1v1h-1zM24 131h1v1h-1zM26 131h1v1h-1zM32 131h1v1h-1zM34 131h1v1h-1zM4 132h1v1h-1zM6 132h1v1h-1zM10 132h1v1h-1zM12 132h1v1h-1zM14 132h1v1h-1zM16 132h1v1h-1zM18 132h1v1h-1zM20 132h1v1h-1zM22 132h1v1h-1zM24 132h1v1h-1zM26 132h1v1h-1zM28 132h1v1h-1zM32 132h1v1h-1zM34 132h1v1h-1zM4 133h1v1h-1zM6 133h1v1h-1zM8 133h1v1h-1zM10 133h1v1h-1zM12 133h1v1h-1zM14 133h1v1h-1zM16 133h1v1h-1zM18 133h1v1h-1zM20 133h1v1h-1zM22 133h1v1h-1zM24 133h1v1h-1zM26 133h1v1h-1zM28 133h1v1h-1zM30 133h1v1h-1zM32 133h1v1h-1zM34 133h1v1h-1zM4 134h1v1h-1zM6 134h1v1h-1zM8 134h1v1h-1zM10 134h1v1h-1zM12 134h1v1h-1zM14 134h1v1h-1zM16 134h1v1h-1zM18 134h1v1h-1zM20 134h1v1h-1zM22 134h1v1h-1zM24 134h1v1h-1zM26 134h1v1h-1zM28 134h1v1h-1zM30 134h1v1h-1zM32 134h1v1h-1zM34 134h1v1h-1zM4 135h1v1h-1zM6 135h1v1h-1zM8 135h1v1h-1zM10 135h1v1h-1zM12 135h1v1h-1zM14 135h1v1h-1zM16 135h1v1h-1zM18 135h1v1h-1zM20 135h1v1h-1zM22 135h1v1h-1zM24 135h1v1h-1zM26 135h1v1h-1zM28 135h1v1h-1zM30 135h1v1h-1zM32 135h1v1h-1zM34 135h1v1h-1zM4 136h1v1h-1zM6 136h1v1h-1zM8 136h1v1h-1zM10 136h1v1h-1zM12 136h1v1h-1zM14 136h1v1h-1zM16 136h1v1h-1zM18 136h1v1h-1zM20 136h1v1h-1zM22 136h1v1h-1zM24 136h1v1h-1zM26 136h1v1h-1zM28 136h1v1h-1zM30 136h1v1h-1zM32 136h1v1h-1zM34 136h1v1h-1zM4 137h1v1h-1zM6 137h1v1h-1zM8 137h1v1h-1zM10 137h1v1h-1zM12 137h1v1h-1zM14 137h1v1h-1zM16 137h1v1h-1zM18 137h1v1h-1zM20 137h1v1h-1zM22 137h1v1h-1zM24 137h1v1h-1zM26 137h1v1h-1zM28 137h1v1h-1zM30 137h1v1h-1zM32 137h1v1h-1zM34 137h1v1h-1zM3 146h2v1h-2zM25 146h6v1h-6zM3 147h2v1h-2zM25 147h6v1h-6zM37 147h3v1h-3zM45 147h3v1h-3zM54 147h1v1h-1zM61 147h3v1h-3zM3 148h2v1h-2zM29 148h2v1h-2zM37 148h1v1h-1zM45 148h1v1h-1zM53 148h1v1h-1zM55 148h1v1h-1zM61 148h1v1h-1zM3 149h2v1h-2zM29 149h2v1h-2zM37 149h1v1h-1zM45 149h3v1h-3zM53 149h3v1h-3zM61 149h1v1h-1zM63 149h1v1h-1zM3 150h2v1h-2zM25 150h6v1h-6zM37 150h1v1h-1zM47 150h1v1h-1zM53 150h1v1h-1zM55 150h1v1h-1zM61 150h1v1h-1zM63 150h1v1h-1zM3 151h2v1h-2zM25 151h6v1h-6zM37 151h3v1h-3zM45 151h3v1h-3zM53 151h1v1h-1zM55 151h1v1h-1zM61 151h3v1h-3zM3 152h2v1h-2zM25 152h2v1h-2zM3 153h2v1h-2zM25 153h2v1h-2zM35 153h7v1h-7zM43 153h7v1h-7zM3 154h6v1h-6zM12 154h3v1h-3zM25 154h6v1h-6zM35 154h7v1h-7zM43 154h7v1h-7zM3 155h6v1h-6zM12 155h3v1h-3zM25 155h6v1h-6z"/><!--/px:left--></svg>
+          </div></div>
+          <figcaption>Left half</figcaption>
+        </figure>
+        <figure class="half">
+          <div class="bezel"><div class="screen" data-screen="1">
+            <svg class="px" viewBox="0 0 68 160" role="img" aria-label="Right display: Bluetooth and battery at the top, and the right half of the framed picture with the letters face."><!--px:right--><path d="M9 2h1v1h-1zM9 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM33 5h14v1h-14zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM33 6h1v1h-1zM46 6h1v1h-1zM8 7h3v1h-3zM14 7h3v1h-3zM33 7h1v1h-1zM35 7h8v1h-8zM46 7h3v1h-3zM56 7h3v1h-3zM60 7h3v1h-3zM9 8h1v1h-1zM14 8h3v1h-3zM33 8h1v1h-1zM35 8h8v1h-8zM46 8h3v1h-3zM56 8h1v1h-1zM58 8h1v1h-1zM60 8h1v1h-1zM8 9h3v1h-3zM14 9h3v1h-3zM33 9h1v1h-1zM35 9h8v1h-8zM46 9h3v1h-3zM56 9h3v1h-3zM60 9h3v1h-3zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM33 10h1v1h-1zM35 10h8v1h-8zM46 10h3v1h-3zM56 10h1v1h-1zM58 10h1v1h-1zM60 10h1v1h-1zM62 10h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM33 11h1v1h-1zM46 11h1v1h-1zM56 11h3v1h-3zM60 11h3v1h-3zM9 12h1v1h-1zM11 12h1v1h-1zM33 12h14v1h-14zM9 13h2v1h-2zM9 14h1v1h-1zM0 44h64v1h-64zM0 45h64v1h-64zM64 46h2v1h-2zM64 47h2v1h-2zM64 48h2v1h-2zM64 49h2v1h-2zM64 50h2v1h-2zM64 51h2v1h-2zM64 52h2v1h-2zM64 53h2v1h-2zM64 54h2v1h-2zM64 55h2v1h-2zM64 56h2v1h-2zM64 57h2v1h-2zM64 58h2v1h-2zM64 59h2v1h-2zM64 60h2v1h-2zM64 61h2v1h-2zM64 62h2v1h-2zM9 63h6v1h-6zM64 63h2v1h-2zM9 64h6v1h-6zM64 64h2v1h-2zM9 65h6v1h-6zM64 65h2v1h-2zM6 66h3v1h-3zM64 66h2v1h-2zM6 67h3v1h-3zM64 67h2v1h-2zM6 68h3v1h-3zM64 68h2v1h-2zM3 69h9v1h-9zM18 69h6v1h-6zM33 69h9v1h-9zM48 69h6v1h-6zM64 69h2v1h-2zM3 70h9v1h-9zM18 70h6v1h-6zM33 70h9v1h-9zM48 70h6v1h-6zM64 70h2v1h-2zM3 71h9v1h-9zM18 71h6v1h-6zM33 71h9v1h-9zM48 71h6v1h-6zM64 71h2v1h-2zM6 72h3v1h-3zM24 72h3v1h-3zM30 72h3v1h-3zM45 72h3v1h-3zM54 72h3v1h-3zM64 72h2v1h-2zM6 73h3v1h-3zM24 73h3v1h-3zM30 73h3v1h-3zM45 73h3v1h-3zM54 73h3v1h-3zM64 73h2v1h-2zM6 74h3v1h-3zM24 74h3v1h-3zM30 74h3v1h-3zM45 74h3v1h-3zM54 74h3v1h-3zM64 74h2v1h-2zM6 75h3v1h-3zM18 75h9v1h-9zM30 75h3v1h-3zM45 75h12v1h-12zM64 75h2v1h-2zM6 76h3v1h-3zM18 76h9v1h-9zM30 76h3v1h-3zM45 76h12v1h-12zM64 76h2v1h-2zM6 77h3v1h-3zM18 77h9v1h-9zM30 77h3v1h-3zM45 77h12v1h-12zM64 77h2v1h-2zM6 78h3v1h-3zM15 78h3v1h-3zM24 78h3v1h-3zM30 78h3v1h-3zM45 78h3v1h-3zM64 78h2v1h-2zM6 79h3v1h-3zM15 79h3v1h-3zM24 79h3v1h-3zM30 79h3v1h-3zM45 79h3v1h-3zM64 79h2v1h-2zM6 80h3v1h-3zM15 80h3v1h-3zM24 80h3v1h-3zM30 80h3v1h-3zM45 80h3v1h-3zM64 80h2v1h-2zM6 81h3v1h-3zM18 81h9v1h-9zM33 81h9v1h-9zM48 81h9v1h-9zM64 81h2v1h-2zM6 82h3v1h-3zM18 82h9v1h-9zM33 82h9v1h-9zM48 82h9v1h-9zM64 82h2v1h-2zM6 83h3v1h-3zM18 83h9v1h-9zM33 83h9v1h-9zM48 83h9v1h-9zM64 83h2v1h-2zM64 84h2v1h-2zM64 85h2v1h-2zM64 86h2v1h-2zM64 87h2v1h-2zM64 88h2v1h-2zM64 89h2v1h-2zM64 90h2v1h-2zM64 91h2v1h-2zM64 92h2v1h-2zM64 93h2v1h-2zM64 94h2v1h-2zM64 95h2v1h-2zM64 96h2v1h-2zM64 97h2v1h-2zM64 98h2v1h-2zM64 99h2v1h-2zM64 100h2v1h-2zM64 101h2v1h-2zM0 102h64v1h-64zM0 103h64v1h-64z"/><!--/px:right--></svg>
+          </div></div>
+          <figcaption>Right half</figcaption>
+        </figure>
+      </div>
+      <p class="caption">Each display is 68 × 160 pixels, shown enlarged. The widgets and animations are drawn by the same code that runs on the keyboard.</p>
+    </div>
+  </div>
+</section>
+
+<section id="what" class="band">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="cards">
+      <article class="card">
+        <svg class="px tile" viewBox="0 0 68 40" aria-hidden="true"><!--px:tile-widgets--><path d="M57 2h1v1h-1zM57 3h2v1h-2zM3 4h14v1h-14zM57 4h1v1h-1zM59 4h1v1h-1zM3 5h1v1h-1zM16 5h1v1h-1zM54 5h1v1h-1zM57 5h1v1h-1zM60 5h1v1h-1zM3 6h1v1h-1zM5 6h8v1h-8zM16 6h3v1h-3zM26 6h3v1h-3zM30 6h3v1h-3zM55 6h1v1h-1zM57 6h1v1h-1zM59 6h1v1h-1zM3 7h1v1h-1zM5 7h8v1h-8zM16 7h3v1h-3zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM56 7h3v1h-3zM62 7h3v1h-3zM3 8h1v1h-1zM5 8h8v1h-8zM16 8h3v1h-3zM26 8h3v1h-3zM30 8h3v1h-3zM57 8h1v1h-1zM62 8h3v1h-3zM3 9h1v1h-1zM5 9h8v1h-8zM16 9h3v1h-3zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM56 9h3v1h-3zM62 9h3v1h-3zM3 10h1v1h-1zM16 10h1v1h-1zM26 10h3v1h-3zM30 10h3v1h-3zM55 10h1v1h-1zM57 10h1v1h-1zM59 10h1v1h-1zM3 11h14v1h-14zM54 11h1v1h-1zM57 11h1v1h-1zM60 11h1v1h-1zM57 12h1v1h-1zM59 12h1v1h-1zM57 13h2v1h-2zM41 18h20v1h-20zM40 19h5v1h-5zM57 19h5v1h-5zM40 20h5v1h-5zM57 20h5v1h-5zM40 21h5v1h-5zM57 21h5v1h-5zM40 22h5v1h-5zM46 22h2v1h-2zM54 22h2v1h-2zM57 22h5v1h-5zM40 23h5v1h-5zM46 23h2v1h-2zM54 23h2v1h-2zM57 23h5v1h-5zM40 24h5v1h-5zM46 24h2v1h-2zM54 24h2v1h-2zM57 24h5v1h-5zM40 25h5v1h-5zM50 25h2v1h-2zM57 25h5v1h-5zM3 26h4v1h-4zM13 26h2v1h-2zM19 26h2v1h-2zM23 26h2v1h-2zM40 26h5v1h-5zM49 26h1v1h-1zM52 26h1v1h-1zM57 26h5v1h-5zM3 27h4v1h-4zM13 27h2v1h-2zM19 27h2v1h-2zM23 27h2v1h-2zM42 27h1v1h-1zM59 27h1v1h-1zM3 28h2v1h-2zM7 28h2v1h-2zM11 28h2v1h-2zM15 28h2v1h-2zM19 28h2v1h-2zM23 28h2v1h-2zM43 28h16v1h-16zM3 29h2v1h-2zM7 29h2v1h-2zM11 29h2v1h-2zM15 29h2v1h-2zM19 29h2v1h-2zM23 29h2v1h-2zM37 29h2v1h-2zM44 29h1v1h-1zM57 29h1v1h-1zM3 30h2v1h-2zM7 30h2v1h-2zM11 30h6v1h-6zM19 30h2v1h-2zM23 30h2v1h-2zM37 30h2v1h-2zM42 30h5v1h-5zM57 30h1v1h-1zM3 31h2v1h-2zM7 31h2v1h-2zM11 31h6v1h-6zM19 31h2v1h-2zM23 31h2v1h-2zM37 31h2v1h-2zM42 31h5v1h-5zM57 31h1v1h-1zM3 32h2v1h-2zM7 32h2v1h-2zM11 32h2v1h-2zM15 32h2v1h-2zM19 32h2v1h-2zM23 32h2v1h-2zM37 32h5v1h-5zM57 32h1v1h-1zM3 33h2v1h-2zM7 33h2v1h-2zM11 33h2v1h-2zM15 33h2v1h-2zM19 33h2v1h-2zM23 33h2v1h-2zM39 33h3v1h-3zM55 33h5v1h-5zM3 34h2v1h-2zM7 34h2v1h-2zM11 34h2v1h-2zM15 34h2v1h-2zM21 34h2v1h-2zM55 34h5v1h-5zM3 35h2v1h-2zM7 35h2v1h-2zM11 35h2v1h-2zM15 35h2v1h-2zM21 35h2v1h-2zM38 36h26v1h-26z"/><!--/px:tile-widgets--></svg>
+        <h3>Status widgets</h3>
+        <p>Battery, Bluetooth connection, Bluetooth profile, modifiers, typing speed and a typing-speed graph. The layer as a number, as dots or by name. Two small animated pets.</p>
+      </article>
+      <article class="card">
+        <svg class="px tile" viewBox="0 0 68 40" aria-hidden="true"><!--px:tile-art--><path d="M10 0h10v1h-10zM39 0h1v1h-1zM41 0h6v1h-6zM9 1h6v1h-6zM16 1h5v1h-5zM38 1h9v1h-9zM52 1h1v1h-1zM9 2h3v1h-3zM19 2h3v1h-3zM37 2h10v1h-10zM8 3h3v1h-3zM13 3h1v1h-1zM19 3h4v1h-4zM34 3h3v1h-3zM38 3h9v1h-9zM54 3h1v1h-1zM7 4h4v1h-4zM12 4h3v1h-3zM16 4h1v1h-1zM18 4h5v1h-5zM25 4h1v1h-1zM36 4h11v1h-11zM7 5h3v1h-3zM13 5h1v1h-1zM19 5h4v1h-4zM34 5h13v1h-13zM7 6h3v1h-3zM21 6h3v1h-3zM34 6h13v1h-13zM53 6h1v1h-1zM64 6h1v1h-1zM7 7h3v1h-3zM21 7h3v1h-3zM34 7h13v1h-13zM54 7h1v1h-1zM63 7h3v1h-3zM7 8h3v1h-3zM21 8h3v1h-3zM34 8h13v1h-13zM64 8h1v1h-1zM7 9h3v1h-3zM21 9h3v1h-3zM34 9h13v1h-13zM7 10h3v1h-3zM21 10h3v1h-3zM34 10h13v1h-13zM7 11h3v1h-3zM21 11h3v1h-3zM34 11h13v1h-13zM61 11h1v1h-1zM7 12h3v1h-3zM21 12h3v1h-3zM34 12h13v1h-13zM8 13h3v1h-3zM14 13h1v1h-1zM21 13h3v1h-3zM34 13h13v1h-13zM8 14h3v1h-3zM13 14h3v1h-3zM21 14h3v1h-3zM34 14h13v1h-13zM9 15h1v1h-1zM13 15h3v1h-3zM21 15h3v1h-3zM34 15h13v1h-13zM12 16h3v1h-3zM20 16h3v1h-3zM34 16h13v1h-13zM12 17h3v1h-3zM20 17h3v1h-3zM34 17h13v1h-13zM12 18h3v1h-3zM20 18h3v1h-3zM34 18h13v1h-13zM11 19h3v1h-3zM20 19h3v1h-3zM34 19h13v1h-13zM11 20h3v1h-3zM19 20h3v1h-3zM34 20h14v1h-14zM11 21h3v1h-3zM19 21h3v1h-3zM34 21h14v1h-14zM10 22h3v1h-3zM19 22h3v1h-3zM34 22h15v1h-15zM10 23h3v1h-3zM15 23h1v1h-1zM20 23h1v1h-1zM34 23h15v1h-15zM10 24h3v1h-3zM14 24h3v1h-3zM34 24h16v1h-16zM10 25h3v1h-3zM15 25h3v1h-3zM34 25h16v1h-16zM9 26h3v1h-3zM16 26h3v1h-3zM34 26h17v1h-17zM9 27h3v1h-3zM17 27h3v1h-3zM34 27h17v1h-17zM53 27h1v1h-1zM9 28h3v1h-3zM18 28h3v1h-3zM34 28h18v1h-18zM9 29h3v1h-3zM15 29h1v1h-1zM18 29h4v1h-4zM34 29h18v1h-18zM9 30h3v1h-3zM14 30h3v1h-3zM19 30h4v1h-4zM34 30h18v1h-18zM8 31h3v1h-3zM14 31h3v1h-3zM20 31h4v1h-4zM45 31h8v1h-8zM8 32h3v1h-3zM15 32h1v1h-1zM21 32h4v1h-4zM45 32h8v1h-8zM8 33h3v1h-3zM22 33h4v1h-4zM45 33h9v1h-9zM9 34h1v1h-1zM23 34h2v1h-2zM34 34h20v1h-20zM13 35h1v1h-1zM19 35h1v1h-1zM34 35h21v1h-21zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h3v1h-3zM16 36h1v1h-1zM18 36h3v1h-3zM22 36h1v1h-1zM25 36h1v1h-1zM34 36h21v1h-21zM13 37h1v1h-1zM19 37h1v1h-1zM34 37h8v1h-8zM48 37h8v1h-8zM34 38h8v1h-8zM49 38h7v1h-7zM34 39h9v1h-9zM50 39h7v1h-7z"/><!--/px:tile-art--></svg>
+        <h3>An animation or a picture</h3>
+        <p>Each half shows one of 25 animations, computed on the keyboard, or a 1-bit still image. Pick an image from the gallery, upload a picture that is converted in your browser, or draw it pixel by pixel.</p>
+      </article>
+      <article class="card">
+        <svg class="px tile" viewBox="0 0 68 40" aria-hidden="true"><!--px:tile-true--><path d="M17 0h1v1h-1zM50 0h1v1h-1zM16 1h1v1h-1zM51 1h1v1h-1zM9 2h1v1h-1zM15 2h1v1h-1zM52 2h1v1h-1zM57 2h1v1h-1zM15 3h1v1h-1zM52 3h1v1h-1zM14 4h1v1h-1zM53 4h1v1h-1zM58 4h1v1h-1zM14 5h1v1h-1zM53 5h1v1h-1zM13 6h1v1h-1zM54 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM54 7h1v1h-1zM1 8h3v1h-3zM13 8h1v1h-1zM54 8h1v1h-1zM63 8h1v1h-1zM2 9h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM55 10h1v1h-1zM12 11h1v1h-1zM55 11h1v1h-1zM12 12h1v1h-1zM55 12h1v1h-1zM12 13h1v1h-1zM55 13h1v1h-1zM12 14h1v1h-1zM55 14h1v1h-1zM64 14h1v1h-1zM12 15h1v1h-1zM55 15h1v1h-1zM12 16h1v1h-1zM55 16h1v1h-1zM12 17h1v1h-1zM55 17h1v1h-1zM13 19h1v1h-1zM54 19h1v1h-1zM13 20h1v1h-1zM54 20h1v1h-1zM14 22h1v1h-1zM53 22h1v1h-1zM14 23h1v1h-1zM53 23h1v1h-1zM0 25h68v1h-68zM38 26h4v1h-4zM33 28h16v1h-16zM29 30h9v1h-9zM24 32h2v1h-2zM25 34h12v1h-12zM35 36h7v1h-7zM42 38h2v1h-2z"/><!--/px:tile-true--></svg>
+        <h3>A preview you can trust</h3>
+        <p>The preview is drawn by the same code that runs on the keyboard, compiled to WebAssembly. What you see in the Studio is what the firmware draws.</p>
+      </article>
+      <article class="card">
+        <svg class="px tile" viewBox="0 0 68 40" aria-hidden="true"><!--px:tile-live--><path d="M44 10h1v1h-1zM61 10h1v1h-1zM44 11h2v1h-2zM60 11h2v1h-2zM44 12h18v1h-18zM44 13h4v1h-4zM58 13h4v1h-4zM44 14h5v1h-5zM57 14h5v1h-5zM26 15h8v1h-8zM44 15h1v1h-1zM61 15h1v1h-1zM26 16h1v1h-1zM33 16h1v1h-1zM44 16h1v1h-1zM48 16h2v1h-2zM56 16h2v1h-2zM61 16h1v1h-1zM9 17h12v1h-12zM26 17h1v1h-1zM28 17h2v1h-2zM31 17h1v1h-1zM33 17h5v1h-5zM44 17h1v1h-1zM48 17h2v1h-2zM56 17h2v1h-2zM61 17h1v1h-1zM8 18h2v1h-2zM20 18h2v1h-2zM26 18h1v1h-1zM33 18h1v1h-1zM37 18h1v1h-1zM44 18h2v1h-2zM48 18h2v1h-2zM56 18h3v1h-3zM61 18h1v1h-1zM4 19h5v1h-5zM21 19h6v1h-6zM33 19h1v1h-1zM35 19h1v1h-1zM37 19h1v1h-1zM44 19h1v1h-1zM52 19h2v1h-2zM61 19h1v1h-1zM8 20h2v1h-2zM20 20h2v1h-2zM26 20h1v1h-1zM33 20h1v1h-1zM37 20h1v1h-1zM40 20h5v1h-5zM51 20h1v1h-1zM53 20h5v1h-5zM61 20h1v1h-1zM9 21h12v1h-12zM26 21h1v1h-1zM28 21h2v1h-2zM31 21h1v1h-1zM33 21h5v1h-5zM44 21h1v1h-1zM61 21h1v1h-1zM26 22h1v1h-1zM33 22h1v1h-1zM45 22h16v1h-16zM26 23h8v1h-8zM46 23h1v1h-1zM59 23h1v1h-1zM44 24h5v1h-5zM59 24h1v1h-1zM44 25h5v1h-5zM59 25h1v1h-1zM59 26h1v1h-1zM57 27h5v1h-5zM40 28h1v1h-1zM42 28h2v1h-2zM46 28h2v1h-2zM50 28h2v1h-2zM54 28h2v1h-2zM57 28h7v1h-7zM65 28h1v1h-1zM40 29h1v1h-1zM65 29h1v1h-1zM40 30h26v1h-26z"/><!--/px:tile-live--></svg>
+        <h3>Live mode <span class="pill ghost">Experimental</span></h3>
+        <p>Connect the keyboard over USB and its display follows the editor while you edit. You can store the design on the keyboard. Needs Chrome or Edge on a computer, and firmware exported with live mode on.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <svg class="px digit" viewBox="0 0 5 7" aria-hidden="true"><!--px:digit-1--><path d="M2 0h2v1h-2zM1 1h3v1h-3zM2 2h2v1h-2zM2 3h2v1h-2zM2 4h2v1h-2zM2 5h2v1h-2zM1 6h4v1h-4z"/><!--/px:digit-1--></svg>
+        <h3>Design</h3>
+        <p>Open the Studio. Choose your keyboard and the display on each half. Drag widgets and an animation or image onto each display.</p>
+      </li>
+      <li>
+        <svg class="px digit" viewBox="0 0 5 7" aria-hidden="true"><!--px:digit-2--><path d="M1 0h3v1h-3zM0 1h2v1h-2zM3 1h2v1h-2zM3 2h2v1h-2zM2 3h2v1h-2zM1 4h2v1h-2zM0 5h2v1h-2zM0 6h5v1h-5z"/><!--/px:digit-2--></svg>
+        <h3>Export or connect</h3>
+        <p>Export a ready zmk-config folder. Upload it to a GitHub repository of your own and GitHub Actions builds the firmware. Nothing to install. Or connect over USB and try the design live.</p>
+      </li>
+      <li>
+        <svg class="px digit" viewBox="0 0 5 7" aria-hidden="true"><!--px:digit-3--><path d="M0 0h4v1h-4zM3 1h2v1h-2zM3 2h2v1h-2zM1 3h3v1h-3zM3 4h2v1h-2zM3 5h2v1h-2zM0 6h4v1h-4z"/><!--/px:digit-3--></svg>
+        <h3>Flash</h3>
+        <p>Download the firmware file for each half from the finished build. Copy each file to its half over USB, the usual way for ZMK.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="hardware" class="band">
+  <div class="wrap">
+    <h2>Supported hardware</h2>
+    <dl class="specs">
+      <div><dt>Displays</dt><dd>nice!view (68 × 160) and 128 × 32 OLED</dd></div>
+      <div><dt>Keyboards</dt><dd>Corne (5 and 6 column), Lily58, Sofle, Jorne</dd></div>
+      <div><dt>Controllers</dt><dd>nice!nano v2 and v1, nRFMicro 1.3, Puchi-BLE</dd></div>
+      <div><dt>Firmware</dt><dd>ZMK <code>main</code> only. Older ZMK releases are not supported.</dd></div>
+    </dl>
+    <p class="note"><strong>How far it is tested.</strong> Keebface is early. It has run on the maker's own Corne with a nice!view. Most other combinations in the list are untested, and the Studio marks them as such. Expect rough edges, and please report what you find on GitHub.</p>
+  </div>
+</section>
+
+<section id="open" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Open source</h2>
+      <p>Keebface has two parts: the Studio, and a module for ZMK, the open-source keyboard firmware. Both are in one repository under the MIT licence. Read the code, change it, or add an animation of your own.</p>
+      <p><a class="link" href="https://github.com/delneet/zmk-peripheral-animations">github.com/delneet/zmk-peripheral-animations</a></p>
+    </div>
+    <div>
+      <h2>Private by design</h2>
+      <ul class="checks">
+        <li>Everything runs in your browser.</li>
+        <li>No account.</li>
+        <li>No tracking.</li>
+        <li>No server: your designs and pictures are not uploaded.</li>
+      </ul>
+      <p class="small">This page is the same: no cookies, no analytics, no requests to other sites.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="brand"><svg class="lockup" viewBox="0 0 622.87 103.2" role="img" aria-label="Keebface"><use href="#mark"/><use href="#wordmark" transform="translate(278.93 12.38) scale(.41)"/></svg></p>
+    <ul class="foot-links">
+      <li><a href="https://studio.keebface.com/">Keebface Studio</a></li>
+      <li><a href="https://github.com/delneet/zmk-peripheral-animations">Source on GitHub</a></li>
+      <li><a href="https://github.com/delneet/zmk-peripheral-animations/blob/main/LICENSE">MIT licence</a></li>
+    </ul>
+    <p class="legal">Keebface is an independent project. It is not affiliated with or endorsed by ZMK. Product names are used only to describe compatibility.</p>
+  </div>
+</footer>
+
+</body>
+</html>
