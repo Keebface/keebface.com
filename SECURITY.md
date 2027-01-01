@@ -7,4 +7,4 @@ repository. The report stays private until it is resolved.
 Please do not open a public issue for a vulnerability.
 
 Keebface Studio and the firmware module have their own repository:
-[zmk-peripheral-animations](https://github.com/keebface/zmk-keebface/security).
+[zmk-keebface](https://github.com/keebface/zmk-keebface/security).
