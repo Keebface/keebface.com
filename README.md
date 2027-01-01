@@ -11,7 +11,7 @@ folder with any static host.
 - `_build/`: the generator for the pixel art and the social image. A server does not need it.
 
 Keebface Studio and the firmware module live in
-[delneet/zmk-peripheral-animations](https://github.com/delneet/zmk-peripheral-animations).
+[keebface/zmk-keebface](https://github.com/keebface/zmk-keebface).
 
 ## Licence
 
