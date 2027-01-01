@@ -1,12 +1,13 @@
-/* Keebface landing page. 1-bit look: white on black, one accent, hard edges. No external files. */
+/* Keebface landing page. Catppuccin Mocha with one accent, 1-bit displays, hard edges. No external files. */
 :root {
   color-scheme: dark;
-  --bg: #0b0b0c;
-  --panel: #151516;
-  --line: #2e2e30;
-  --ink: #f4f4ef;
-  --dim: #b4b4ac;
-  --accent: #ffd43b;
+  --bg: #11111b;
+  --panel: #181825;
+  --line: #45475a;
+  --ink: #cdd6f4;
+  --dim: #a6adc8;
+  --accent: #f9e2af;
+  --pixel: #f4f4ef; /* lit pixels of a display: always white on black, like the hardware */
   --u: 4px; /* one "pixel" of the page's pixel details */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -18,7 +19,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(-
 p { margin: 0 0 1em; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.px { display: block; fill: var(--ink); shape-rendering: crispEdges; }
+.px { display: block; fill: var(--pixel); shape-rendering: crispEdges; }
 code { font-family: var(--mono); font-size: .92em; background: var(--panel); border: 1px solid var(--line); padding: 0 .3em; }
 
 .skip { position: absolute; left: 12px; top: -60px; background: var(--accent); color: #000; padding: 8px 12px; font-weight: 700; z-index: 2; }
@@ -35,7 +36,7 @@ nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offs
 
 /* Hero */
 .hero { border-bottom: 1px solid var(--line);
-  background-image: radial-gradient(#232325 1px, transparent 1.5px); background-size: 16px 16px; }
+  background-image: radial-gradient(#1e1e2e 1px, transparent 1.5px); background-size: 16px 16px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px 72px; align-items: center; padding-block: 56px 88px; }
 .tag { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 28px; }
 .pill { display: inline-block; background: var(--accent); color: #000; font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 8px; margin: 0; }
